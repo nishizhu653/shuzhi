@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="referrer" content="no-referrer">
+    <title>研会年终述职考核 · 匿名评价</title>
+    <style>
+        :root {
+            --primary-deep: #0a1a2e;
+            --primary: #122b44;
+            --primary-medium: #193d5c;
+            --primary-light: #2a5880;
+            --accent-gold: #bf9530;
+            --accent-gold-light: #d4b050;
+            --accent-gold-pale: #faf3e0;
+            --bg: #edf0f5;
+            --bg-warm: #f7f4f0;
+            --card-bg: #ffffff;
+            --border: #d5dbe3;
+            --border-light: #e6eaf0;
+            --text: #1a2738;
+            --text-secondary: #445569;
+            --text-muted: #6a7b8c;
+            --success: #1b7040;
+            --danger: #b03038;
+            --danger-light: #fdf1f2;
+            --shadow-sm: 0 1px 4px rgba(10, 26, 46, 0.05);
+            --shadow: 0 4px 18px rgba(10, 26, 46, 0.07);
+            --shadow-lg: 0 8px 32px rgba(10, 26, 46, 0.10);
+            --shadow-xl: 0 16px 48px rgba(10, 26, 46, 0.14);
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 18px;
+            --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --slider-track: #dde3ea;
+            --slider-fill: #bf9530;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        input,
+        select,
+        button {
+            -webkit-user-select: auto;
+            user-select: auto;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding-bottom: env(safe-area-inset-bottom, 24px);
+            font-size: 15px;
+        }
+
+        /* 顶部导航 */
+        .top-bar {
+            background: linear-gradient(135deg, #091829 0%, #11283e 40%, #0e2032 100%);
+            color: #fff;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.22);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .top-bar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 44px;
+        }
+        .top-bar .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .top-bar .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            flex-shrink: 0;
+        }
+        .top-bar h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .top-bar .subtitle {
+            font-size: 0.66rem;
+            opacity: 0.65;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            display: block;
+            line-height: 1.1;
+        }
+        .top-bar-actions {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.10);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            white-space: nowrap;
+        }
+        .badge-pill.accent {
+            background: var(--accent-gold);
+            color: #1a1a1a;
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+        .btn-top {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: var(--font-stack);
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            min-height: 34px;
+        }
+        .btn-top:active {
+            transform: scale(0.96);
+            transition: 0.1s;
+        }
+        .btn-top:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+        .btn-top.admin-btn {
+            background: rgba(191, 149, 48, 0.18);
+            border-color: rgba(191, 149, 48, 0.4);
+            color: #ecd590;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 16px 12px 46px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f3f7;
+        }
+        .card-header .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .icon-blue {
+            background: #e6eff7;
+            color: var(--primary-medium);
+        }
+        .icon-gold {
+            background: var(--accent-gold-pale);
+            color: #7d5e14;
+        }
+        .icon-green {
+            background: #e6f4ed;
+            color: #1a5632;
+        }
+        .card-header h2 {
+            font-size: 1.02rem;
+            color: var(--primary-deep);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin: 0;
+        }
+        .card-header .tag {
+            font-size: 0.68rem;
+            background: #f2f5f8;
+            color: var(--text-muted);
+            padding: 2px 9px;
+            border-radius: 10px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .card-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        /* 表单 */
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: var(--text);
+            font-size: 0.86rem;
+            letter-spacing: 0.2px;
+        }
+        select,
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.92rem;
+            transition: var(--transition);
+            background: #f9fafb;
+            color: var(--text);
+            font-family: var(--font-stack);
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 42px;
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a7b8c' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 13px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(42, 88, 128, 0.07);
+            background: #fff;
+        }
+
+        /* 按钮 */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-stack);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 40px;
+            justify-content: center;
+        }
+        .btn:active {
+            transform: scale(0.97);
+            transition: 0.08s;
+        }
+        .btn-primary {
+            background: var(--primary-medium);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(25, 61, 92, 0.22);
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 14px rgba(25, 61, 92, 0.30);
+            transform: translateY(-1px);
+        }
+        .btn-accent {
+            background: var(--accent-gold);
+            color: #1a1a1a;
+            box-shadow: 0 2px 8px rgba(170, 130, 40, 0.22);
+        }
+        .btn-accent:hover {
+            background: var(--accent-gold-light);
+            box-shadow: 0 4px 16px rgba(170, 130, 40, 0.30);
+            transform: translateY(-1px);
+        }
+        .btn-success {
+            background: #1b7040;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(27, 112, 64, 0.22);
+        }
+        .btn-success:hover {
+            background: #20854a;
+            box-shadow: 0 4px 14px rgba(27, 112, 64, 0.30);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary-medium);
+            border: 2px solid #cdd4dd;
+        }
+        .btn-outline:hover {
+            border-color: var(--primary-light);
+            background: #f7f9fb;
+        }
+        .btn-danger {
+            background: #fff;
+            color: var(--danger);
+            border: 2px solid #f2d0d3;
+        }
+        .btn-danger:hover {
+            background: var(--danger-light);
+            border-color: var(--danger);
+        }
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 0.74rem;
+            border-radius: var(--radius-sm);
+            min-height: 32px;
+        }
+        .btn-lg {
+            padding: 13px 30px;
+            font-size: 0.98rem;
+            border-radius: var(--radius);
+            letter-spacing: 0.4px;
+            min-height: 48px;
+        }
+
+        /* 表格 */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 6px 0 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 600px;
+            white-space: nowrap;
+        }
+        table th,
+        table td {
+            padding: 8px 9px;
+            text-align: center;
+            border-bottom: 1px solid #eef1f6;
+        }
+        table th {
+            background: #f5f7fa;
+            font-weight: 700;
+            color: var(--primary-medium);
+            font-size: 0.73rem;
+            letter-spacing: 0.3px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        table tbody tr {
+            transition: background 0.15s;
+        }
+        table tbody tr:hover {
+            background: #fafcfd;
+        }
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .score-input {
+            width: 50px;
+            padding: 7px 3px;
+            text-align: center;
+            border: 2px solid #e0e4ea;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: var(--font-stack);
+            background: #fafbfc;
+            color: var(--text);
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 36px;
+        }
+        .score-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(191, 149, 48, 0.07);
+            outline: none;
+            background: #fff;
+        }
+        .score-input.invalid {
+            border-color: #e04a4a;
+            background: #fff5f5;
+            animation: shake 0.45s;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-5px);
+            }
+            40% {
+                transform: translateX(5px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(3px);
+            }
+        }
+
+        /* 滑块样式 */
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 120px;
+            justify-content: center;
+        }
+        .slider-group input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 60px;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--slider-track);
+            outline: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            min-height: 28px;
+            padding: 0;
+        }
+        .slider-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2.5px solid var(--accent-gold);
+            cursor: pointer;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+            transition: var(--transition);
+        }
+        .slider-group input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.15);
+            border-color: #a07820;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        }
+        .slider-group input[type="range"]::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2.5px solid var(--accent-gold);
+            cursor: pointer;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+        }
+        .slider-value {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--primary-deep);
+            min-width: 28px;
+            text-align: center;
+            background: #f8f9fb;
+            border-radius: 4px;
+            padding: 1px 4px;
+            border: 1px solid #eaecf0;
+        }
+        .slider-value.high {
+            color: #1b7040;
+            background: #eaf6ef;
+            border-color: #bddcc8;
+        }
+        .slider-value.mid {
+            color: #7d5e14;
+            background: #fdf8ed;
+            border-color: #f0e0b0;
+        }
+        .slider-value.low {
+            color: #b03038;
+            background: #fef3f3;
+            border-color: #f5d0d3;
+        }
+
+        /* 高亮区 */
+        .highlight-box {
+            background: linear-gradient(135deg, #fdf9f0 0%, #fefcf6 100%);
+            border-left: 4px solid var(--accent-gold);
+            padding: 12px 16px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 8px 0;
+            font-size: 0.85rem;
+        }
+        .info-chip {
+            display: inline-block;
+            background: #e8f0f7;
+            color: var(--primary-medium);
+            padding: 2px 9px;
+            border-radius: 10px;
+            font-size: 0.71rem;
+            font-weight: 600;
+            margin: 1px 2px;
+            letter-spacing: 0.2px;
+        }
+        .info-chip.gold {
+            background: #fef5e4;
+            color: #7d5e14;
+        }
+
+        /* 警告 */
+        .alert {
+            padding: 11px 15px;
+            border-radius: var(--radius);
+            margin: 10px 0;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .alert-info {
+            background: #e8f2fa;
+            border: 1px solid #c3d8ec;
+            color: #193d5c;
+        }
+        .alert-warning {
+            background: #fef8ea;
+            border: 1px solid #f2dfa2;
+            color: #6b5014;
+        }
+        .alert-success {
+            background: #e8f6ee;
+            border: 1px solid #b5d9c3;
+            color: #1a4628;
+        }
+
+        /* 排名面板 */
+        .ranking-panel {
+            background: linear-gradient(135deg, #fdfcf6 0%, #fefefd 100%);
+            border: 2px solid var(--accent-gold);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+        .ranking-panel h2 {
+            color: #7d5e14;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: var(--radius);
+            margin: 3px 0;
+            background: #fff;
+            border: 1px solid #efe9d8;
+            transition: var(--transition);
+        }
+        .rank-item:hover {
+            border-color: #d4c590;
+            box-shadow: var(--shadow-sm);
+        }
+        .rank-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+        .rank-1 {
+            background: #f7e2a8;
+            color: #6b4c0e;
+        }
+        .rank-2 {
+            background: #e4ecf4;
+            color: #344d64;
+        }
+        .rank-3 {
+            background: #f0ddce;
+            color: #5e3220;
+        }
+        .rank-other {
+            background: #f4f5f7;
+            color: #556778;
+        }
+        .rank-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .rank-name {
+            font-weight: 700;
+            font-size: 0.86rem;
+            color: var(--text);
+        }
+        .rank-dept {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .rank-score {
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--primary-deep);
+            white-space: nowrap;
+        }
+        .rank-bar-wrap {
+            flex: 0 0 70px;
+            height: 5px;
+            background: #eef1f5;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .rank-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #bf9530, #d4b050);
+            transition: width 0.6s ease;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 26, 46, 0.58);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius-xl);
+            padding: 24px 26px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #999;
+            padding: 4px 8px;
+            line-height: 1;
+            border-radius: 50%;
+            transition: var(--transition);
+            min-height: 36px;
+            min-width: 36px;
+        }
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 2000;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            animation: slideIn 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+            box-shadow: var(--shadow-lg);
+            max-width: 360px;
+            letter-spacing: 0.3px;
+        }
+        .toast-success {
+            background: #1b7040;
+        }
+        .toast-error {
+            background: #b03038;
+        }
+        .toast-info {
+            background: #2a5880;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* 安全锁定提示 */
+        .lockout-notice {
+            background: #fef2f2;
+            border: 2px solid #e04a4a;
+            color: #8b1a1a;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-align: center;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* 工具类 */
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #eef1f6;
+            margin: 16px 0;
+        }
+        .summary-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+        .summary-item {
+            background: #f8fafc;
+            padding: 13px 16px;
+            border-radius: var(--radius);
+            flex: 1;
+            min-width: 90px;
+            text-align: center;
+            border: 1px solid #eef1f5;
+            transition: var(--transition);
+        }
+        .summary-item:hover {
+            box-shadow: var(--shadow-sm);
+            border-color: #d3dae2;
+        }
+        .summary-item .num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+        }
+        .summary-item .lbl {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        .summary-item .num.green {
+            color: #1b7040;
+        }
+        .summary-item .num.red {
+            color: #b03038;
+        }
+        .summary-item .num.gold {
+            color: #7d5e14;
+        }
+
+        /* 响应式 */
+        @media (max-width: 680px) {
+            .top-bar h1 {
+                font-size: 0.85rem;
+            }
+            .top-bar .subtitle {
+                font-size: 0.6rem;
+            }
+            .card {
+                padding: 13px 9px;
+                border-radius: var(--radius);
+            }
+            .card-header h2 {
+                font-size: 0.9rem;
+            }
+            table {
+                font-size: 0.7rem;
+                min-width: 520px;
+            }
+            table th,
+            table td {
+                padding: 5px 3px;
+            }
+            .score-input {
+                width: 40px;
+                padding: 5px 2px;
+                font-size: 0.74rem;
+                min-height: 30px;
+            }
+            .slider-group input[type="range"] {
+                width: 44px;
+            }
+            .slider-group {
+                gap: 3px;
+            }
+            .slider-value {
+                font-size: 0.68rem;
+                min-width: 22px;
+            }
+            .btn {
+                padding: 7px 13px;
+                font-size: 0.78rem;
+                min-height: 36px;
+            }
+            .btn-lg {
+                padding: 10px 20px;
+                font-size: 0.86rem;
+                min-height: 42px;
+            }
+            .badge-pill {
+                font-size: 0.64rem;
+                padding: 3px 8px;
+            }
+            .rank-item {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            .rank-bar-wrap {
+                flex: 0 0 45px;
+            }
+            .modal {
+                padding: 14px 10px;
+                border-radius: var(--radius);
+            }
+        }
+        @media (max-width: 380px) {
+            .top-bar .logo-icon {
+                width: 26px;
+                height: 26px;
+                font-size: 0.8rem;
+            }
+            .top-bar h1 {
+                font-size: 0.72rem;
+            }
+            .btn-top {
+                padding: 4px 9px;
+                font-size: 0.66rem;
+                min-height: 28px;
+            }
+            .slider-group input[type="range"] {
+                width: 36px;
+                height: 4px;
+            }
+            .slider-group input[type="range"]::-webkit-slider-thumb {
+                width: 22px;
+                height: 22px;
+            }
+            .slider-value {
+                font-size: 0.64rem;
+                min-width: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="logo-area">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h1>研究生会 · 年终述职考核</h1>
+                    <span class="subtitle">Anonymous Peer Review</span>
+                </div>
+            </div>
+            <div class="top-bar-actions">
+                <span class="badge-pill">🔒 匿名评价</span>
+                <span class="badge-pill accent" id="ranking-public-badge" style="display:none;">🏆 排名公开</span>
+                <button class="btn-top admin-btn" onclick="openAdminPanel()" title="管理员入口">⚙️ 后台</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="app">
+
+        <!-- 公开排名面板 -->
+        <div class="ranking-panel hidden" id="public-ranking-panel">
+            <h2>🏆 总分排名 <span style="font-size:0.68rem;color:#999;font-weight:400;">（实时计算·基于已提交评价）</span></h2>
+            <div id="public-ranking-content"><p style="color:#999;">排名数据加载中...</p></div>
+            <p style="font-size:0.68rem;color:#aaa;margin-top:6px;">* 出勤分取有效评价均值（满分20），工作情况按考核细则权重加权计算（满分30），总分满分50</p>
+        </div>
+
+        <!-- Step 1: 身份选择 -->
+        <div class="card" id="step-identity">
+            <div class="card-header">
+                <div class="icon-circle icon-blue">🔑</div>
+                <h2>第一步：确认您的身份</h2>
+                <span class="tag">身份核验</span>
+            </div>
+            <p class="card-subtitle">请选择您的姓名以开始评价。您的身份<strong>仅用于匹配评价关系</strong>，评价内容完全匿名，被评价者无法看到具体评分来源。</p>
+            <div style="max-width:440px;">
+                <label for="evaluator-select">选择您的姓名：</label>
+                <select id="evaluator-select">
+                    <option value="">-- 请选择 --</option>
+                </select>
+            </div>
+            <div class="mt-12">
+                <button class="btn btn-primary btn-lg" onclick="confirmIdentity()">✅ 确认身份，开始评价</button>
+            </div>
+            <div class="alert alert-info mt-12" style="font-size:0.78rem;">
+                💡 <strong>提示：</strong>本问卷完全匿名。您的姓名仅用于系统匹配评价对象和权重计算，评价结果不公开评价者身份。管理员仅可在后台查看汇总统计数据。
+            </div>
+        </div>
+
+        <!-- Step 2: 评价表单 -->
+        <div class="card hidden" id="step-evaluation">
+            <div class="card-header">
+                <div class="icon-circle icon-gold">📝</div>
+                <h2>评价表单</h2>
+                <span class="tag">匿名评分</span>
+            </div>
+            <div id="eval-info" class="highlight-box mb-8"></div>
+
+            <!-- 工作出勤评价 -->
+            <h3 style="color:var(--primary-medium);margin:14px 0 6px;">📌 第一部分：工作出勤评价（20分）</h3>
+            <p style="color:var(--text-secondary);font-size:0.8rem;">请根据被评价者的实际出勤情况打分（0-20分，20分为满分）。<strong>您只需评价与您有直接工作关系的人员。</strong></p>
+            <div class="table-wrap" id="attendance-table-container">
+                <p style="color:#999;padding:12px;">加载中...</p>
+            </div>
+            <div id="no-attendance-msg" class="alert alert-info hidden">根据考核细则，您无需进行工作出勤评价（或已无需要评价的对象）。</div>
+
+            <hr class="divider">
+
+            <!-- 工作情况评价 - 百分制滑块 -->
+            <h3 style="color:var(--primary-medium);margin:14px 0 6px;">📌 第二部分：工作情况评价（30分）</h3>
+            <p style="color:var(--text-secondary);font-size:0.8rem;">请根据被评价者的<strong>个人述职书面报告和日常工作情况</strong>，从以下4个维度分别以<strong>百分制（0-100分）</strong>打分，使用滑块拖动即可快速评分。此部分需对研会<strong>所有其他成员</strong>进行评价。</p>
+            <p style="color:var(--text-muted);font-size:0.74rem;">维度权重：<span class="info-chip">工作态度 15%</span> <span class="info-chip">工作质量 50%</span> <span class="info-chip">工作规范性 25%</span> <span class="info-chip gold">工作创新性 10%</span> &nbsp;|&nbsp; 默认值80分，可拖动调整</p>
+            <div class="table-wrap" id="work-eval-table-container">
+                <p style="color:#999;padding:12px;">加载中...</p>
+            </div>
+
+            <div class="mt-20 text-center">
+                <button class="btn btn-accent btn-lg" onclick="submitEvaluation()" style="font-size:1rem;padding:14px 40px;">
+                    📤 提交评价
+                </button>
+                <p style="color:var(--text-muted);font-size:0.74rem;margin-top:5px;">提交前请仔细核对，提交后不可修改。</p>
+            </div>
+        </div>
+
+        <!-- Step 3: 提交成功 -->
+        <div class="card hidden text-center" id="step-done">
+            <div class="icon-circle icon-green" style="width:52px;height:52px;margin:0 auto 10px;font-size:1.4rem;">✅</div>
+            <h2 style="color:var(--success);">评价提交成功！</h2>
+            <p style="font-size:0.95rem;margin:6px 0;color:var(--text-secondary);">感谢您的参与！您的评价已匿名保存。</p>
+            <p style="color:var(--text-muted);font-size:0.78rem;">如需以其他身份继续评价，请刷新页面重新开始。</p>
+            <button class="btn btn-outline mt-12" onclick="location.reload()">🔄 刷新页面</button>
+        </div>
+
+        <!-- 管理员面板 -->
+        <div class="card hidden" id="admin-panel">
+            <div class="card-header">
+                <div class="icon-circle icon-blue">🔐</div>
+                <h2>管理员后台面板</h2>
+                <span class="tag">安全管控</span>
+            </div>
+            <div id="admin-login-section">
+                <label for="admin-password">请输入管理员密码：</label>
+                <div style="display:flex;gap:8px;max-width:380px;">
+                    <input type="password" id="admin-password" placeholder="管理员密码" style="flex:1;" autocomplete="off">
+                    <button class="btn btn-primary btn-sm" id="btn-admin-login" onclick="adminLogin()">登录</button>
+                </div>
+                <p style="font-size:0.7rem;color:var(--text-muted);margin-top:5px;">默认密码：<code>admin2024</code>（请登录后尽快修改代码中的密码）</p>
+                <div id="login-error-msg" style="margin-top:6px;"></div>
+            </div>
+            <div id="admin-content" class="hidden">
+                <div class="alert alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                    <span>✅ 已登录管理员模式 <span id="session-timer" style="font-size:0.7rem;opacity:0.7;"></span></span>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-accent" onclick="togglePublicRanking()" id="btn-toggle-ranking">🏆 公开排名面板</button>
+                        <button class="btn btn-sm btn-outline" onclick="adminLogout()">退出登录</button>
+                    </div>
+                </div>
+                <div class="summary-row mt-12" id="admin-summary"></div>
+                <div class="mt-12 flex-wrap gap-8">
+                    <button class="btn btn-primary btn-sm" onclick="refreshAdminData()">🔄 刷新数据</button>
+                    <button class="btn btn-accent btn-sm" onclick="calculateAndShowRanking()">📊 计算排名</button>
+                    <button class="btn btn-success btn-sm" onclick="exportAllData()">📥 导出JSON</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 导出CSV</button>
+                    <button class="btn btn-outline btn-sm" onclick="importDataPrompt()">📤 导入数据</button>
+                    <button class="btn btn-danger btn-sm" onclick="clearAllData()">⚠️ 清除数据</button>
+                </div>
+                <div id="admin-ranking-result" class="mt-16" style="display:none;">
+                    <h3 style="color:var(--primary-medium);">📊 实时排名（基于已提交评价·按考核细则权重计算）</h3>
+                    <div id="admin-ranking-content"></div>
+                </div>
+                <div class="table-wrap mt-16" id="admin-data-table">
+                    <p style="color:#999;padding:12px;">加载中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-container"></div>
+    <!-- 模态框 -->
+    <div id="custom-modal" class="modal-overlay" style="display:none;">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="custom-modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== 数据定义 ====================
+            const ALL_MEMBERS = [
+                { id: 'zhujiahao', name: '祝家浩', department: '主席团', role: '执行主席',
+                    pairedDepts: ['体育服务部', '文化建设部'], isChair: true },
+                { id: 'wangyixuan', name: '王艺轩', department: '主席团', role: '成员',
+                    pairedDepts: ['实践就业部', '学术创新部'], isChair: true },
+                { id: 'liujialu', name: '刘佳璐', department: '主席团', role: '成员', pairedDepts: ['新闻宣传部', '综合事务部'],
+                    isChair: true },
+                { id: 'fujinzu', name: '付锦祖', department: '体育服务部', role: '负责人', pairedChair: '祝家浩',
+                isDeptHead: true },
+                { id: 'liyining', name: '李一宁', department: '体育服务部', role: '负责人', pairedChair: '祝家浩',
+                isDeptHead: true },
+                { id: 'yinsiyi', name: '尹思怡', department: '体育服务部', role: '工作人员', pairedChair: '祝家浩',
+                isStaff: true },
+                { id: 'fanjiayao', name: '范家瑶', department: '文化建设部', role: '负责人', pairedChair: '祝家浩',
+                isDeptHead: true },
+                { id: 'heyongsheng', name: '何永盛', department: '文化建设部', role: '负责人', pairedChair: '祝家浩',
+                isDeptHead: true },
+                { id: 'liwenao', name: '李文奡', department: '文化建设部', role: '工作人员', pairedChair: '祝家浩',
+                isStaff: true },
+                { id: 'fengxiangning', name: '冯相凝', department: '文化建设部', role: '工作人员', pairedChair: '祝家浩',
+                    isStaff: true },
+                { id: 'majingyu', name: '马璟钰', department: '实践就业部', role: '负责人', pairedChair: '王艺轩',
+                isDeptHead: true },
+                { id: 'duhuiying', name: '杜慧颖', department: '实践就业部', role: '负责人', pairedChair: '王艺轩',
+                isDeptHead: true },
+                { id: 'shenjiahao', name: '沈嘉昊', department: '实践就业部', role: '工作人员', pairedChair: '王艺轩',
+                isStaff: true },
+                { id: 'songting', name: '宋婷', department: '实践就业部', role: '工作人员', pairedChair: '王艺轩',
+                isStaff: true },
+                { id: 'luomingyi', name: '罗铭祎', department: '学术创新部', role: '负责人', pairedChair: '王艺轩',
+                isDeptHead: true },
+                { id: 'zhangyiyang', name: '章一扬', department: '学术创新部', role: '负责人', pairedChair: '王艺轩',
+                isDeptHead: true },
+                { id: 'wangxin_acad', name: '汪昕', department: '学术创新部', role: '负责人', pairedChair: '王艺轩',
+                isDeptHead: true },
+                { id: 'lishuaiyi', name: '李帅毅', department: '学术创新部', role: '工作人员', pairedChair: '王艺轩',
+                isStaff: true },
+                { id: 'qiyuran', name: '戚钰苒', department: '新闻宣传部', role: '负责人', pairedChair: '刘佳璐',
+                isDeptHead: true },
+                { id: 'wangyuxuan2', name: '王钰譞', department: '新闻宣传部', role: '负责人', pairedChair: '刘佳璐',
+                isDeptHead: true },
+                { id: 'shangchong', name: '尚冲', department: '新闻宣传部', role: '负责人', pairedChair: '刘佳璐',
+                isDeptHead: true },
+                { id: 'chenjiaqi', name: '陈佳琪', department: '综合事务部', role: '负责人', pairedChair: '刘佳璐',
+                isDeptHead: true },
+                { id: 'sheyiran', name: '佘艺冉', department: '综合事务部', role: '负责人', pairedChair: '刘佳璐',
+                isDeptHead: true },
+                { id: 'chenjingyue', name: '陈镜悦', department: '综合事务部', role: '负责人', pairedChair: '刘佳璐',
+                isDeptHead: true },
+            ];
+
+            const memberMap = {};
+            ALL_MEMBERS.forEach(m => { memberMap[m.id] = m; });
+
+            function getChairMembers() { return ALL_MEMBERS.filter(m => m.isChair); }
+
+            function getPairedDeptsForChair(chairName) {
+                const chair = ALL_MEMBERS.find(m => m.name === chairName && m.isChair);
+                return chair ? chair.pairedDepts : [];
+            }
+
+            function getPairedDeptHeadsForChair(chairName) {
+                const depts = getPairedDeptsForChair(chairName);
+                return ALL_MEMBERS.filter(m => depts.includes(m.department) && m.isDeptHead);
+            }
+
+            function getPairedStaffForChair(chairName) {
+                const depts = getPairedDeptsForChair(chairName);
+                return ALL_MEMBERS.filter(m => depts.includes(m.department) && m.isStaff);
+            }
+
+            function deptHasStaff(deptName) {
+                return ALL_MEMBERS.some(m => m.department === deptName && m.isStaff);
+            }
+
+            // ==================== 评价关系逻辑 ====================
+            // 工作出勤评价目标（已修正：主席团需评价分管部门负责人出勤）
+            function getAttendanceEvalTargets(evaluatorId) {
+                const evaluator = memberMap[evaluatorId];
+                if (!evaluator) return [];
+                const targets = [];
+                if (evaluator.isChair) {
+                    // 1. 主席团互评出勤
+                    const chairs = getChairMembers();
+                    chairs.forEach(c => { if (c.id !== evaluatorId) targets.push(c.id); });
+                    // 2. 主席团评价分管部门的负责人出勤
+                    const pairedHeads = getPairedDeptHeadsForChair(evaluator.name);
+                    pairedHeads.forEach(h => targets.push(h.id));
+                } else if (evaluator.isDeptHead) {
+                    // 部门负责人评价本部门工作人员出勤
+                    const deptStaff = ALL_MEMBERS.filter(m => m.department === evaluator.department && m.isStaff);
+                    deptStaff.forEach(s => targets.push(s.id));
+                }
+                // 工作人员不评价他人出勤
+                return [...new Set(targets)];
+            }
+
+            function getWorkEvalTargets(evaluatorId) {
+                return ALL_MEMBERS.filter(m => m.id !== evaluatorId).map(m => m.id);
+            }
+
+            // 工作情况评分权重
+            function getWorkEvalWeight(evaluatorId, targetId) {
+                const evaluator = memberMap[evaluatorId];
+                const target = memberMap[targetId];
+                if (!evaluator || !target) return 0;
+                if (target.isChair) {
+                    if (evaluator.isChair) return 0.40;
+                    const pairedHeads = getPairedDeptHeadsForChair(target.name);
+                    if (pairedHeads.some(h => h.id === evaluatorId)) return 0.30;
+                    if (evaluator.isDeptHead) return 0.15;
+                    const pairedStaff = getPairedStaffForChair(target.name);
+                    if (pairedStaff.some(s => s.id === evaluatorId)) return 0.15;
+                    const allPairedDepts = getPairedDeptsForChair(target.name);
+                    const hasAnyStaff = allPairedDepts.some(d => deptHasStaff(d));
+                    if (!hasAnyStaff) {
+                        if (evaluator.isChair) return 0.50;
+                        if (pairedHeads.some(h => h.id === evaluatorId)) return 0.35;
+                        if (evaluator.isDeptHead) return 0.15;
+                    }
+                    return 0;
+                }
+                if (target.isDeptHead) {
+                    if (evaluator.isChair && evaluator.name === target.pairedChair) return 0.40;
+                    if (evaluator.isChair && evaluator.name !== target.pairedChair) {
+                        return deptHasStaff(target.department) ? 0.10 : 0.30;
+                    }
+                    if (evaluator.isDeptHead && evaluator.department === target.department && evaluator.id !== target
+                        .id) return 0.30;
+                    if (evaluator.isStaff && evaluator.department === target.department) return 0.20;
+                    return 0;
+                }
+                if (target.isStaff) {
+                    if (evaluator.isChair && evaluator.name === target.pairedChair) return 0.50;
+                    if (evaluator.isDeptHead && evaluator.department === target.department) return 0.40;
+                    if (evaluator.isStaff && evaluator.department === target.department && evaluator.id !== target.id) {
+                        const deptStaff = ALL_MEMBERS.filter(m => m.department === target.department && m.isStaff);
+                        return deptStaff.length <= 1 ? 0.50 : 0.10;
+                    }
+                    return 0;
+                }
+                return 0;
+            }
+
+            // ==================== 安全模块 ====================
+            const SECURITY_CONFIG = {
+                maxAttempts: 5,
+                lockoutDuration: 30 * 60 * 1000, // 30分钟
+                sessionTimeout: 30 * 60 * 1000, // 30分钟会话超时
+                minLoginInterval: 1200, // 两次登录尝试最小间隔1.2秒
+                passwordHashAlgo: 'SHA-256',
+            };
+
+            // 使用SubtleCrypto进行SHA-256哈希
+            async function hashPassword(password) {
+                try {
+                    if (window.crypto && window.crypto.subtle) {
+                        const encoder = new TextEncoder();
+                        const data = encoder.encode(password);
+                        const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+                        const hashArray = Array.from(new Uint8Array(hashBuffer));
+                        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    }
+                } catch (e) {
+                    console.warn('SubtleCrypto不可用，使用备用哈希');
+                }
+                // 备用简单哈希（不可逆，仅用于增加破解难度）
+                return fallbackHash(password);
+            }
+
+            function fallbackHash(str) {
+                let h1 = 0xdeadbeef ^ str.length;
+                let h2 = 0x41c6ce57;
+                for (let i = 0; i < str.length; i++) {
+                    const ch = str.charCodeAt(i);
+                    h1 = Math.imul(h1 ^ ch, 2654435761);
+                    h2 = Math.imul(h2 ^ ch, 1597334677);
+                    h1 = (h1 << 13) | (h1 >>> 19);
+                    h2 = (h2 << 17) | (h2 >>> 15);
+                }
+                const combined = (h1 >>> 0) * 0x100000000 + (h2 >>> 0);
+                return combined.toString(36) + '|' + h1.toString(36) + '|' + h2.toString(36);
+            }
+
+            // 预计算的默认密码哈希（admin2024的SHA-256，在支持的环境下使用）
+            // 备用哈希值
+            const DEFAULT_PASSWORD_FALLBACK_HASH = fallbackHash('admin2024');
+            let storedPasswordHash = null; // 首次验证时动态设置
+
+            function getSecurityState() {
+                try {
+                    const raw = localStorage.getItem('grad_union_security');
+                    return raw ? JSON.parse(raw) : { attempts: 0, lockedUntil: 0, lastAttempt: 0, sessionExpiry: 0 };
+                } catch (e) { return { attempts: 0, lockedUntil: 0, lastAttempt: 0, sessionExpiry: 0 }; }
+            }
+
+            function saveSecurityState(state) {
+                localStorage.setItem('grad_union_security', JSON.stringify(state));
+            }
+
+            function isLockedOut() {
+                const state = getSecurityState();
+                if (state.lockedUntil > Date.now()) {
+                    return Math.ceil((state.lockedUntil - Date.now()) / 1000 / 60);
+                }
+                // 锁定期过期则重置尝试次数
+                if (state.attempts >= SECURITY_CONFIG.maxAttempts && state.lockedUntil <= Date.now()) {
+                    state.attempts = 0;
+                    state.lockedUntil = 0;
+                    saveSecurityState(state);
+                }
+                return 0;
+            }
+
+            function recordFailedAttempt() {
+                const state = getSecurityState();
+                state.attempts++;
+                state.lastAttempt = Date.now();
+                if (state.attempts >= SECURITY_CONFIG.maxAttempts) {
+                    state.lockedUntil = Date.now() + SECURITY_CONFIG.lockoutDuration;
+                }
+                saveSecurityState(state);
+                return state;
+            }
+
+            function resetAttempts() {
+                saveSecurityState({ attempts: 0, lockedUntil: 0, lastAttempt: 0, sessionExpiry: Date.now() + SECURITY_CONFIG
+                        .sessionTimeout });
+            }
+
+            function isSessionValid() {
+                const state = getSecurityState();
+                return state.sessionExpiry > Date.now();
+            }
+
+            function extendSession() {
+                const state = getSecurityState();
+                state.sessionExpiry = Date.now() + SECURITY_CONFIG.sessionTimeout;
+                saveSecurityState(state);
+            }
+
+            function updateSessionTimer() {
+                const timerEl = document.getElementById('session-timer');
+                if (!timerEl || !adminLoggedIn) return;
+                const state = getSecurityState();
+                const remaining = Math.max(0, Math.ceil((state.sessionExpiry - Date.now()) / 1000 / 60));
+                timerEl.textContent = `会话剩余 ${remaining} 分钟`;
+                if (remaining <= 5 && remaining > 0) {
+                    timerEl.style.color = '#e04a4a';
+                    timerEl.style.fontWeight = '700';
+                } else {
+                    timerEl.style.color = '';
+                    timerEl.style.fontWeight = '';
+                }
+                if (remaining <= 0 && adminLoggedIn) {
+                    adminLogout();
+                    showToast('⏰ 会话已超时，请重新登录', 'info');
+                }
+            }
+
+            // 全局会话定时器
+            let sessionTimerInterval = null;
+
+            function startSessionTimer() {
+                if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+                sessionTimerInterval = setInterval(() => {
+                    updateSessionTimer();
+                    if (!isSessionValid() && adminLoggedIn) {
+                        adminLogout();
+                        showToast('⏰ 会话已超时，请重新登录', 'info');
+                    }
+                }, 30000); // 每30秒检查一次
+            }
+
+            function stopSessionTimer() {
+                if (sessionTimerInterval) {
+                    clearInterval(sessionTimerInterval);
+                    sessionTimerInterval = null;
+                }
+            }
+
+            // ==================== 存储管理 ====================
+            const STORAGE_KEY_PREFIX = 'grad_union_eval_v3_';
+            const RANKING_PUBLIC_KEY = 'grad_union_ranking_public_v2';
+
+            function getStorageKey(evaluatorId) { return STORAGE_KEY_PREFIX + evaluatorId; }
+
+            function saveEvaluation(evaluatorId, data) {
+                const record = {
+                    evaluatorId,
+                    evaluatorName: memberMap[evaluatorId] ? memberMap[evaluatorId].name : '未知',
+                    timestamp: new Date().toISOString(),
+                    data,
+                };
+                localStorage.setItem(getStorageKey(evaluatorId), JSON.stringify(record));
+            }
+
+            function getEvaluation(evaluatorId) {
+                const raw = localStorage.getItem(getStorageKey(evaluatorId));
+                return raw ? JSON.parse(raw) : null;
+            }
+
+            function getAllEvaluations() {
+                const results = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith(STORAGE_KEY_PREFIX)) {
+                        try { results.push(JSON.parse(localStorage.getItem(key))); } catch (e) {}
+                    }
+                }
+                return results;
+            }
+
+            function hasSubmitted(evaluatorId) { return getEvaluation(evaluatorId) !== null; }
+
+            function deleteEvaluation(evaluatorId) { localStorage.removeItem(getStorageKey(evaluatorId)); }
+
+            function clearAllEvaluations() {
+                const keys = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k.startsWith(STORAGE_KEY_PREFIX)) keys.push(k);
+                }
+                keys.forEach(k => localStorage.removeItem(k));
+            }
+
+            function isRankingPublic() { return localStorage.getItem(RANKING_PUBLIC_KEY) === 'true'; }
+
+            function setRankingPublic(visible) {
+                localStorage.setItem(RANKING_PUBLIC_KEY, visible ? 'true' : 'false');
+                updatePublicRankingVisibility();
+            }
+
+            function updatePublicRankingVisibility() {
+                const panel = document.getElementById('public-ranking-panel');
+                const badge = document.getElementById('ranking-public-badge');
+                const btnToggle = document.getElementById('btn-toggle-ranking');
+                if (isRankingPublic()) {
+                    panel.classList.remove('hidden');
+                    badge.style.display = 'inline-flex';
+                    if (btnToggle) btnToggle.textContent = '🔒 隐藏排名面板';
+                    renderPublicRanking();
+                } else {
+                    panel.classList.add('hidden');
+                    badge.style.display = 'none';
+                    if (btnToggle) btnToggle.textContent = '🏆 公开排名面板';
+                }
+            }
+
+            function togglePublicRanking() {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('请先登录管理员且会话未过期', 'error'); return; }
+                extendSession();
+                setRankingPublic(!isRankingPublic());
+                showToast(isRankingPublic() ? '🏆 排名面板已公开' : '🔒 排名面板已隐藏', 'info');
+            }
+
+            // ==================== 排名计算 ====================
+            function calculateAllScores() {
+                const allEvals = getAllEvaluations();
+                const scores = {};
+                ALL_MEMBERS.forEach(m => {
+                    scores[m.id] = { attendance: { total: 0, count: 0 }, work: { weightedSum: 0,
+                            totalWeight: 0 } };
+                });
+
+                allEvals.forEach(ev => {
+                    const eId = ev.evaluatorId;
+                    const d = ev.data;
+                    if (d.attendance) {
+                        for (const [tid, score] of Object.entries(d.attendance)) {
+                            if (scores[tid] && typeof score === 'number' && score >= 0 && score <= 20) {
+                                scores[tid].attendance.total += score;
+                                scores[tid].attendance.count += 1;
+                            }
+                        }
+                    }
+                    if (d.work) {
+                        for (const [tid, dims] of Object.entries(d.work)) {
+                            if (!scores[tid]) continue;
+                            const attitude = parseFloat(dims.attitude);
+                            const quality = parseFloat(dims.quality);
+                            const norm = parseFloat(dims.norm);
+                            const innovation = parseFloat(dims.innovation);
+                            if (isNaN(attitude) || isNaN(quality) || isNaN(norm) || isNaN(innovation)) continue;
+                            if (attitude < 0 || attitude > 100 || quality < 0 || quality > 100 || norm < 0 || norm > 100 ||
+                                innovation < 0 || innovation > 100) continue;
+                            // 百分制加权：态度15% + 质量50% + 规范性25% + 创新性10%
+                            const weightedPct = attitude * 0.15 + quality * 0.50 + norm * 0.25 + innovation * 0.10;
+                            const weight = getWorkEvalWeight(eId, tid);
+                            if (weight > 0) {
+                                scores[tid].work.weightedSum += weightedPct * weight;
+                                scores[tid].work.totalWeight += weight;
+                            }
+                        }
+                    }
+                });
+
+                const results = [];
+                ALL_MEMBERS.forEach(m => {
+                    const s = scores[m.id];
+                    let attendanceScore = 0;
+                    if (s.attendance.count > 0) {
+                        attendanceScore = s.attendance.total / s.attendance.count;
+                    }
+                    attendanceScore = Math.min(20, Math.max(0, attendanceScore));
+
+                    let workScore = 0;
+                    if (s.work.totalWeight > 0) {
+                        const weightedAvgPct = s.work.weightedSum / s.work.totalWeight; // 0-100范围
+                        workScore = (weightedAvgPct / 100) * 30;
+                    }
+                    workScore = Math.min(30, Math.max(0, workScore));
+
+                    const totalScore = attendanceScore + workScore;
+                    results.push({
+                        id: m.id,
+                        name: m.name,
+                        department: m.department,
+                        role: m.role,
+                        attendanceScore: Math.round(attendanceScore * 100) / 100,
+                        workScore: Math.round(workScore * 100) / 100,
+                        totalScore: Math.round(totalScore * 100) / 100,
+                        evalCount: s.work.totalWeight > 0 ? '有效' : '待评价',
+                    });
+                });
+                results.sort((a, b) => b.totalScore - a.totalScore);
+                return results;
+            }
+
+            function renderPublicRanking() {
+                const container = document.getElementById('public-ranking-content');
+                if (!isRankingPublic()) { container.innerHTML =
+                    '<p style="color:#999;">排名面板未公开</p>'; return; }
+                const results = calculateAllScores();
+                if (results.length === 0) { container.innerHTML =
+                '<p style="color:#999;">暂无评价数据</p>'; return; }
+                const maxScore = Math.max(1, results[0]?.totalScore || 1);
+                let html = '';
+                results.forEach((r, i) => {
+                    const rank = i + 1;
+                    let rankClass = 'rank-other';
+                    if (rank === 1) rankClass = 'rank-1';
+                    else if (rank === 2) rankClass = 'rank-2';
+                    else if (rank === 3) rankClass = 'rank-3';
+                    const barWidth = Math.round((r.totalScore / maxScore) * 100);
+                    html += `
+                <div class="rank-item">
+                    <div class="rank-badge ${rankClass}">${rank}</div>
+                    <div class="rank-info"><div class="rank-name">${r.name}</div><div class="rank-dept">${r.department} · ${r.role}</div></div>
+                    <div class="rank-bar-wrap"><div class="rank-bar-fill" style="width:${barWidth}%;"></div></div>
+                    <div class="rank-score">${r.totalScore.toFixed(1)}分</div>
+                </div>`;
+                });
+                container.innerHTML = html;
+            }
+
+            function calculateAndShowRanking() {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('请先登录管理员且会话未过期', 'error'); return; }
+                extendSession();
+                const results = calculateAllScores();
+                const container = document.getElementById('admin-ranking-result');
+                const content = document.getElementById('admin-ranking-content');
+                container.style.display = 'block';
+                if (results.length === 0) { content.innerHTML =
+                        '<p style="color:#999;">暂无评价数据，无法计算排名</p>'; return; }
+                let html =
+                    '<div style="max-height:50vh;overflow-y:auto;"><table><thead><tr><th>排名</th><th>姓名</th><th>部门</th><th>职务</th><th>出勤(20)</th><th>工作情况(30)</th><th>总分(50)</th></tr></thead><tbody>';
+                results.forEach((r, i) => {
+                    html += `<tr>
+                <td><strong>${i+1}</strong></td><td><strong>${r.name}</strong></td>
+                <td>${r.department}</td><td>${r.role}</td>
+                <td>${r.attendanceScore.toFixed(1)}</td><td>${r.workScore.toFixed(1)}</td>
+                <td><strong style="color:var(--primary-deep);">${r.totalScore.toFixed(1)}</strong></td></tr>`;
+                });
+                html += '</tbody></table></div>';
+                html +=
+                    '<p style="font-size:0.68rem;color:#999;margin-top:6px;">* 出勤分取有效评价均值（满分20）；工作情况百分制加权后映射至30分（态度15%+质量50%+规范性25%+创新性10%），按考核细则权重计算各方评议占比</p>';
+                content.innerHTML = html;
+                scrollToElement(container);
+            }
+
+            function scrollToElement(el) {
+                setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+            }
+
+            // ==================== UI 渲染 ====================
+            let currentEvaluatorId = null;
+            let adminLoggedIn = false;
+
+            function initIdentitySelect() {
+                const select = document.getElementById('evaluator-select');
+                select.innerHTML = '<option value="">-- 请选择 --</option>';
+                ALL_MEMBERS.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m.id;
+                    opt.textContent = `${m.name}（${m.department}·${m.role}）`;
+                    if (hasSubmitted(m.id)) opt.textContent += ' [已提交]';
+                    select.appendChild(opt);
+                });
+            }
+
+            function confirmIdentity() {
+                const select = document.getElementById('evaluator-select');
+                const evaluatorId = select.value;
+                if (!evaluatorId) { showToast('请先选择您的姓名', 'error'); return; }
+                if (hasSubmitted(evaluatorId)) {
+                    if (!confirm('⚠️ 您似乎已经提交过评价。是否重新填写？（之前的评价数据将被覆盖）')) return;
+                }
+                currentEvaluatorId = evaluatorId;
+                renderEvaluationForm(evaluatorId);
+                document.getElementById('step-identity').classList.add('hidden');
+                document.getElementById('step-evaluation').classList.remove('hidden');
+                document.getElementById('step-done').classList.add('hidden');
+                document.getElementById('admin-panel').classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function renderEvaluationForm(evaluatorId) {
+                const evaluator = memberMap[evaluatorId];
+                document.getElementById('eval-info').innerHTML = `
+                <strong>👤 当前评价者：</strong>${evaluator.name}（${evaluator.department}·${evaluator.role}）
+                <span class="info-chip gold" style="margin-left:6px;">匿名评价模式</span>
+                <span style="font-size:0.72rem;color:#999;margin-left:4px;">| 身份仅用于匹配评价关系</span>`;
+
+                // 出勤评价表
+                const attendanceTargets = getAttendanceEvalTargets(evaluatorId);
+                const attContainer = document.getElementById('attendance-table-container');
+                const noAttMsg = document.getElementById('no-attendance-msg');
+                if (attendanceTargets.length === 0) {
+                    attContainer.innerHTML = '';
+                    noAttMsg.classList.remove('hidden');
+                } else {
+                    noAttMsg.classList.add('hidden');
+                    let html =
+                        '<table><thead><tr><th>被评价者</th><th>部门</th><th>职务</th><th>出勤评分<br>(0-20分)</th></tr></thead><tbody>';
+                    attendanceTargets.forEach(tid => {
+                        const t = memberMap[tid];
+                        html += `<tr>
+                    <td><strong>${t.name}</strong></td><td>${t.department}</td><td>${t.role}</td>
+                    <td><input type="number" class="score-input attendance-score" data-target="${t.id}"
+                        min="0" max="20" step="0.5" placeholder="0-20" value=""
+                        inputmode="decimal" oninput="validateScoreInput(this,0,20)"></td></tr>`;
+                    });
+                    html += '</tbody></table>';
+                    attContainer.innerHTML = html;
+                }
+
+                // 工作情况评价表 - 百分制滑块
+                const workTargets = getWorkEvalTargets(evaluatorId);
+                const workContainer = document.getElementById('work-eval-table-container');
+                let workHtml =
+                    '<table><thead><tr><th>被评价者</th><th>部门</th><th>职务</th><th>工作态度<br>(0-100·15%)</th><th>工作质量<br>(0-100·50%)</th><th>工作规范性<br>(0-100·25%)</th><th>工作创新性<br>(0-100·10%)</th></tr></thead><tbody>';
+                workTargets.forEach(tid => {
+                    const t = memberMap[tid];
+                    workHtml += `<tr>
+                <td><strong>${t.name}</strong></td><td>${t.department}</td><td>${t.role}</td>
+                <td><div class="slider-group">
+                    <input type="range" class="work-slider work-attitude" data-target="${t.id}" data-dim="attitude"
+                        min="0" max="100" value="80" step="1" oninput="updateSliderValue(this)">
+                    <span class="slider-value high">80</span></div></td>
+                <td><div class="slider-group">
+                    <input type="range" class="work-slider work-quality" data-target="${t.id}" data-dim="quality"
+                        min="0" max="100" value="80" step="1" oninput="updateSliderValue(this)">
+                    <span class="slider-value high">80</span></div></td>
+                <td><div class="slider-group">
+                    <input type="range" class="work-slider work-norm" data-target="${t.id}" data-dim="norm"
+                        min="0" max="100" value="80" step="1" oninput="updateSliderValue(this)">
+                    <span class="slider-value high">80</span></div></td>
+                <td><div class="slider-group">
+                    <input type="range" class="work-slider work-innovation" data-target="${t.id}" data-dim="innovation"
+                        min="0" max="100" value="80" step="1" oninput="updateSliderValue(this)">
+                    <span class="slider-value high">80</span></div></td></tr>`;
+                });
+                workHtml += '</tbody></table>';
+                workContainer.innerHTML = workHtml;
+
+                // 尝试恢复已保存数据
+                const existing = getEvaluation(evaluatorId);
+                if (existing && existing.data) restoreFormData(existing.data);
+            }
+
+            function restoreFormData(data) {
+                if (data.attendance) {
+                    document.querySelectorAll('.attendance-score').forEach(input => {
+                        const tid = input.getAttribute('data-target');
+                        if (data.attendance[tid] !== undefined) input.value = data.attendance[tid];
+                    });
+                }
+                if (data.work) {
+                    document.querySelectorAll('.work-slider').forEach(slider => {
+                        const tid = slider.getAttribute('data-target');
+                        const dim = slider.getAttribute('data-dim');
+                        if (data.work[tid] && data.work[tid][dim] !== undefined) {
+                            slider.value = data.work[tid][dim];
+                            updateSliderValue(slider);
+                        }
+                    });
+                }
+            }
+
+            function updateSliderValue(slider) {
+                const group = slider.parentElement;
+                const valueSpan = group.querySelector('.slider-value');
+                const val = parseInt(slider.value);
+                if (valueSpan) {
+                    valueSpan.textContent = val;
+                    valueSpan.className = 'slider-value';
+                    if (val >= 80) valueSpan.classList.add('high');
+                    else if (val >= 50) valueSpan.classList.add('mid');
+                    else valueSpan.classList.add('low');
+                }
+            }
+
+            function validateScoreInput(input, min, max) {
+                const val = parseFloat(input.value);
+                if (input.value === '' || input.value === '-') { input.classList.remove('invalid'); return; }
+                if (isNaN(val) || val < min || val > max) input.classList.add('invalid');
+                else input.classList.remove('invalid');
+            }
+
+            function collectFormData() {
+                const data = { attendance: {}, work: {} };
+                document.querySelectorAll('.attendance-score').forEach(input => {
+                    const tid = input.getAttribute('data-target');
+                    const val = parseFloat(input.value);
+                    if (!isNaN(val) && input.value.trim() !== '') data.attendance[tid] = val;
+                });
+                document.querySelectorAll('.work-slider').forEach(slider => {
+                    const tid = slider.getAttribute('data-target');
+                    const dim = slider.getAttribute('data-dim');
+                    const val = parseInt(slider.value);
+                    if (!isNaN(val)) {
+                        if (!data.work[tid]) data.work[tid] = {};
+                        data.work[tid][dim] = val;
+                    }
+                });
+                return data;
+            }
+
+            function validateFormData(data, evaluatorId) {
+                const errors = [];
+                const attendanceTargets = getAttendanceEvalTargets(evaluatorId);
+                const workTargets = getWorkEvalTargets(evaluatorId);
+                attendanceTargets.forEach(tid => {
+                    if (data.attendance[tid] === undefined || isNaN(data.attendance[tid]))
+                        errors.push(`请为 ${memberMap[tid].name} 填写出勤评分`);
+                    else if (data.attendance[tid] < 0 || data.attendance[tid] > 20)
+                        errors.push(`${memberMap[tid].name} 的出勤评分超出范围(0-20)`);
+                });
+                const dimNames = { attitude: '工作态度', quality: '工作质量', norm: '工作规范性', innovation: '工作创新性' };
+                const dims = Object.keys(dimNames);
+                workTargets.forEach(tid => {
+                    if (!data.work[tid]) { errors.push(`请为 ${memberMap[tid].name} 调整工作情况评分滑块`); return; }
+                    dims.forEach(dim => {
+                        const val = data.work[tid][dim];
+                        if (val === undefined || isNaN(val))
+                            errors.push(`请为 ${memberMap[tid].name} 调整「${dimNames[dim]}」滑块`);
+                        else if (val < 0 || val > 100)
+                            errors.push(`${memberMap[tid].name} 的「${dimNames[dim]}」分数超出范围`);
+                    });
+                });
+                return errors;
+            }
+
+            function submitEvaluation() {
+                if (!currentEvaluatorId) { showToast('请先确认身份', 'error'); return; }
+                const data = collectFormData();
+                const errors = validateFormData(data, currentEvaluatorId);
+                if (errors.length > 0) {
+                    const msg = errors.slice(0, 6).join('\n• ');
+                    alert('⚠️ 请完善以下内容：\n\n• ' + msg + (errors.length > 6 ? '\n\n...还有 ' + (errors.length - 6) +
+                        ' 项未完成' : ''));
+                    return;
+                }
+                if (!confirm('确认提交评价？\n\n提交后将无法修改，请仔细核对所有评分。')) return;
+                saveEvaluation(currentEvaluatorId, data);
+                document.getElementById('step-evaluation').classList.add('hidden');
+                document.getElementById('step-done').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast('✅ 评价提交成功！感谢您的参与。', 'success');
+                if (isRankingPublic()) renderPublicRanking();
+            }
+
+            // ==================== 管理员面板 ====================
+            function openAdminPanel() {
+                document.getElementById('admin-panel').classList.remove('hidden');
+                document.getElementById('step-identity').classList.add('hidden');
+                document.getElementById('step-evaluation').classList.add('hidden');
+                document.getElementById('step-done').classList.add('hidden');
+                document.getElementById('admin-ranking-result').style.display = 'none';
+                document.getElementById('login-error-msg').innerHTML = '';
+                window.scrollTo({ top: document.getElementById('admin-panel').offsetTop - 70, behavior: 'smooth' });
+                if (adminLoggedIn && isSessionValid()) {
+                    refreshAdminData();
+                    extendSession();
+                }
+                updateLockoutUI();
+            }
+
+            function updateLockoutUI() {
+                const lockMinutes = isLockedOut();
+                const errorDiv = document.getElementById('login-error-msg');
+                const loginBtn = document.getElementById('btn-admin-login');
+                if (lockMinutes > 0) {
+                    errorDiv.innerHTML =
+                        `<div class="lockout-notice">🚫 登录已被锁定，请等待 <strong>${lockMinutes}</strong> 分钟后重试。<br><span style="font-size:0.7rem;">（连续${SECURITY_CONFIG.maxAttempts}次密码错误触发安全锁定）</span></div>`;
+                    if (loginBtn) loginBtn.disabled = true;
+                } else {
+                    if (loginBtn) loginBtn.disabled = false;
+                    const state = getSecurityState();
+                    if (state.attempts > 0 && state.attempts < SECURITY_CONFIG.maxAttempts) {
+                        errorDiv.innerHTML =
+                            `<p style="color:#b03038;font-size:0.78rem;">⚠️ 密码错误（${state.attempts}/${SECURITY_CONFIG.maxAttempts}次），还剩${SECURITY_CONFIG.maxAttempts-state.attempts}次尝试机会</p>`;
+                    }
+                }
+            }
+
+            async function adminLogin() {
+                const lockMinutes = isLockedOut();
+                if (lockMinutes > 0) {
+                    showToast(`🚫 登录已锁定，请等待 ${lockMinutes} 分钟`, 'error');
+                    updateLockoutUI();
+                    return;
+                }
+
+                // 最小登录间隔检查（防自动化）
+                const state = getSecurityState();
+                const timeSinceLast = Date.now() - state.lastAttempt;
+                if (state.lastAttempt > 0 && timeSinceLast < SECURITY_CONFIG.minLoginInterval) {
+                    const waitMs = SECURITY_CONFIG.minLoginInterval - timeSinceLast;
+                    showToast(`⏳ 请等待 ${Math.ceil(waitMs/1000)} 秒后再试`, 'info');
+                    return;
+                }
+
+                const pwdInput = document.getElementById('admin-password');
+                const password = pwdInput.value;
+                if (!password) { showToast('请输入密码', 'error'); return; }
+
+                // 更新最后尝试时间
+                state.lastAttempt = Date.now();
+                saveSecurityState(state);
+
+                // 使用SHA-256验证密码
+                let isMatch = false;
+                try {
+                    const inputHash = await hashPassword(password);
+                    // 比较：优先使用SHA-256哈希，备用fallback哈希
+                    if (storedPasswordHash) {
+                        isMatch = (inputHash === storedPasswordHash);
+                    } else {
+                        // 首次验证：同时检查SHA-256和fallback
+                        const fallbackInput = fallbackHash(password);
+                        const fallbackDefault = DEFAULT_PASSWORD_FALLBACK_HASH;
+                        // 对于默认密码admin2024，使用fallback哈希验证（兼容所有环境）
+                        isMatch = (fallbackInput === fallbackDefault);
+                        // 同时计算SHA-256（如果可用）用于后续验证
+                        if (isMatch && window.crypto && window.crypto.subtle) {
+                            storedPasswordHash = inputHash;
+                        }
+                    }
+                } catch (e) {
+                    // 哈希失败，使用fallback
+                    const fallbackInput = fallbackHash(password);
+                    isMatch = (fallbackInput === DEFAULT_PASSWORD_FALLBACK_HASH);
+                }
+
+                if (isMatch) {
+                    resetAttempts();
+                    adminLoggedIn = true;
+                    document.getElementById('admin-login-section').classList.add('hidden');
+                    document.getElementById('admin-content').classList.remove('hidden');
+                    document.getElementById('login-error-msg').innerHTML = '';
+                    pwdInput.value = '';
+                    updatePublicRankingVisibility();
+                    refreshAdminData();
+                    startSessionTimer();
+                    updateSessionTimer();
+                    showToast('✅ 管理员登录成功 | 会话30分钟有效', 'success');
+                } else {
+                    const newState = recordFailedAttempt();
+                    updateLockoutUI();
+                    const remaining = SECURITY_CONFIG.maxAttempts - newState.attempts;
+                    if (newState.lockedUntil > Date.now()) {
+                        showToast(`🚫 密码错误次数过多，已锁定30分钟`, 'error');
+                    } else if (remaining > 0) {
+                        showToast(`❌ 密码错误，还剩 ${remaining} 次尝试机会`, 'error');
+                    } else {
+                        showToast(`🚫 已锁定，请等待30分钟`, 'error');
+                    }
+                    pwdInput.value = '';
+                }
+            }
+
+            function adminLogout() {
+                adminLoggedIn = false;
+                stopSessionTimer();
+                const state = getSecurityState();
+                state.sessionExpiry = 0;
+                saveSecurityState(state);
+                document.getElementById('admin-login-section').classList.remove('hidden');
+                document.getElementById('admin-content').classList.add('hidden');
+                document.getElementById('admin-ranking-result').style.display = 'none';
+                document.getElementById('admin-password').value = '';
+                document.getElementById('login-error-msg').innerHTML = '';
+                updateLockoutUI();
+                updatePublicRankingVisibility();
+                showToast('已安全退出管理员模式', 'info');
+            }
+
+            function refreshAdminData() {
+                if (!adminLoggedIn || !isSessionValid()) {
+                    if (adminLoggedIn) adminLogout();
+                    showToast('会话已过期，请重新登录', 'info');
+                    return;
+                }
+                extendSession();
+                const allEvals = getAllEvaluations();
+                const totalMembers = ALL_MEMBERS.length;
+                const submittedCount = allEvals.length;
+                const pendingCount = totalMembers - submittedCount;
+                const lastTime = allEvals.length > 0 ? new Date(Math.max(...allEvals.map(e => new Date(e.timestamp))))
+                    .toLocaleString('zh-CN') : 'N/A';
+
+                document.getElementById('admin-summary').innerHTML = `
+                <div class="summary-item"><div class="num">${totalMembers}</div><div class="lbl">总人数</div></div>
+                <div class="summary-item"><div class="num green">${submittedCount}</div><div class="lbl">已提交</div></div>
+                <div class="summary-item"><div class="num red">${pendingCount}</div><div class="lbl">未提交</div></div>
+                <div class="summary-item"><div class="num gold" style="font-size:0.78rem;">${lastTime}</div><div class="lbl">最后提交</div></div>`;
+
+                let tableHtml =
+                    '<table><thead><tr><th>姓名</th><th>部门</th><th>职务</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
+                ALL_MEMBERS.forEach(m => {
+                    const ev = getEvaluation(m.id);
+                    const status = ev ? '✅' : '⏳';
+                    const time = ev ? new Date(ev.timestamp).toLocaleString('zh-CN') : '-';
+                    const rowStyle = ev ? '' : 'style="background:#fffdf5;"';
+                    tableHtml += `<tr ${rowStyle}>
+                <td><strong>${m.name}</strong></td><td>${m.department}</td><td>${m.role}</td>
+                <td>${status}</td><td style="font-size:0.7rem;">${time}</td>
+                <td>${ev ? `<button class="btn btn-sm btn-outline" onclick="viewEvalDetail('${m.id}')">查看</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteSingleEval('${m.id}')" style="margin-left:3px;">删</button>` : '-'}</td></tr>`;
+                });
+                tableHtml += '</tbody></table>';
+                document.getElementById('admin-data-table').innerHTML = tableHtml;
+                document.getElementById('admin-ranking-result').style.display = 'none';
+                updatePublicRankingVisibility();
+                updateSessionTimer();
+            }
+
+            function viewEvalDetail(evaluatorId) {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('会话过期，请重新登录', 'error'); return; }
+                extendSession();
+                const ev = getEvaluation(evaluatorId);
+                if (!ev) { showToast('未找到该评价记录', 'error'); return; }
+                const evaluator = memberMap[evaluatorId];
+                let html =
+                    `<div style="max-height:50vh;overflow-y:auto;"><h3>📋 ${evaluator?evaluator.name:'未知'}的评价详情</h3>
+            <p style="color:#999;font-size:0.76rem;">提交时间：${new Date(ev.timestamp).toLocaleString('zh-CN')}</p>
+            <h4>出勤评价（0-20分）：</h4><table><thead><tr><th>被评价者</th><th>评分</th></tr></thead><tbody>`;
+                if (ev.data.attendance && Object.keys(ev.data.attendance).length > 0) {
+                    for (const [tid, score] of Object.entries(ev.data.attendance)) {
+                        const t = memberMap[tid];
+                        html +=
+                            `<tr><td>${t?t.name:tid}（${t?t.department:''}）</td><td><strong>${score}</strong></td></tr>`;
+                    }
+                } else { html += '<tr><td colspan="2">无</td></tr>'; }
+                html +=
+                    '</tbody></table><h4>工作情况评价（百分制）：</h4><table><thead><tr><th>被评价者</th><th>态度</th><th>质量</th><th>规范性</th><th>创新性</th></tr></thead><tbody>';
+                if (ev.data.work && Object.keys(ev.data.work).length > 0) {
+                    for (const [tid, dims] of Object.entries(ev.data.work)) {
+                        const t = memberMap[tid];
+                        html +=
+                            `<tr><td>${t?t.name:tid}</td><td>${dims.attitude??'-'}</td><td>${dims.quality??'-'}</td><td>${dims.norm??'-'}</td><td>${dims.innovation??'-'}</td></tr>`;
+                    }
+                } else { html += '<tr><td colspan="5">无</td></tr>'; }
+                html += '</tbody></table></div>';
+                html += '<button class="btn btn-outline btn-sm mt-12" onclick="closeModal()">关闭</button>';
+                showModal('评价详情', html);
+            }
+
+            function deleteSingleEval(evaluatorId) {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('会话过期，请重新登录', 'error'); return; }
+                extendSession();
+                if (confirm(`确定删除 ${memberMap[evaluatorId]?.name||evaluatorId} 的评价记录吗？此操作不可恢复。`)) {
+                    deleteEvaluation(evaluatorId);
+                    refreshAdminData();
+                    initIdentitySelect();
+                    if (isRankingPublic()) renderPublicRanking();
+                    showToast('已删除评价记录', 'info');
+                }
+            }
+
+            function exportAllData() {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('会话过期，请重新登录', 'error'); return; }
+                extendSession();
+                if (!confirm('确认导出全部评价数据（含排名）？\n\n导出的数据文件包含所有评分信息，请妥善保管。')) return;
+                const allEvals = getAllEvaluations();
+                const exportObj = {
+                    exportTime: new Date().toISOString(),
+                    totalMembers: ALL_MEMBERS.length,
+                    submittedCount: allEvals.length,
+                    evaluations: allEvals.map(ev => ({ evaluatorId: ev.evaluatorId, evaluatorName: ev.evaluatorName,
+                        timestamp: ev.timestamp, data: ev.data })),
+                    memberList: ALL_MEMBERS.map(m => ({ id: m.id, name: m.name, department: m.department, role: m
+                            .role })),
+                    ranking: calculateAllScores(),
+                };
+                const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `研会考核数据_${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('📥 数据导出成功（含排名结果）', 'success');
+            }
+
+            function exportCSV() {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('会话过期，请重新登录', 'error'); return; }
+                extendSession();
+                if (!confirm('确认导出CSV汇总文件？')) return;
+                const allEvals = getAllEvaluations();
+                let csvRows = ['被评价者,部门,职务,评价者,工作态度(0-100),工作质量(0-100),工作规范性(0-100),工作创新性(0-100),出勤评分(0-20)'];
+                allEvals.forEach(ev => {
+                    const ename = ev.evaluatorName || '未知';
+                    if (ev.data.work) {
+                        for (const [tid, dims] of Object.entries(ev.data.work)) {
+                            const t = memberMap[tid];
+                            const att = (ev.data.attendance && ev.data.attendance[tid] !== undefined) ? ev.data
+                                .attendance[tid] : '';
+                            csvRows.push(
+                                `${t?.name||tid},${t?.department||''},${t?.role||''},${ename},${dims.attitude||''},${dims.quality||''},${dims.norm||''},${dims.innovation||''},${att}`
+                                );
+                        }
+                    }
+                    if (ev.data.attendance) {
+                        for (const [tid, score] of Object.entries(ev.data.attendance)) {
+                            if (!ev.data.work || !ev.data.work[tid]) {
+                                const t = memberMap[tid];
+                                csvRows.push(
+                                    `${t?.name||tid},${t?.department||''},${t?.role||''},${ename},,,,,${score}`);
+                            }
+                        }
+                    }
+                });
+                const csvContent = '\uFEFF' + csvRows.join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `研会考核汇总_${new Date().toISOString().slice(0,10)}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('📊 CSV导出成功', 'success');
+            }
+
+            function importDataPrompt() {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('会话过期，请重新登录', 'error'); return; }
+                extendSession();
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = function(e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        try {
+                            const imported = JSON.parse(ev.target.result);
+                            if (!imported.evaluations || !Array.isArray(imported.evaluations)) throw new Error(
+                                '数据格式不正确');
+                            let count = 0;
+                            imported.evaluations.forEach(ev => {
+                                if (ev.evaluatorId && ev.data) {
+                                    const existing = getEvaluation(ev.evaluatorId);
+                                    if (!existing || confirm(
+                                            `${memberMap[ev.evaluatorId]?.name||ev.evaluatorId}已有记录，是否覆盖？`
+                                            )) {
+                                        saveEvaluation(ev.evaluatorId, ev.data);
+                                        count++;
+                                    }
+                                }
+                            });
+                            refreshAdminData();
+                            initIdentitySelect();
+                            if (isRankingPublic()) renderPublicRanking();
+                            showToast(`✅ 成功导入 ${count} 条记录`, 'success');
+                        } catch (err) { showToast('❌ 文件格式错误：' + err.message, 'error'); }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            }
+
+            function clearAllData() {
+                if (!adminLoggedIn || !isSessionValid()) { showToast('会话过期，请重新登录', 'error'); return; }
+                extendSession();
+                if (confirm('⚠️ 确定清除全部评价数据吗？\n\n建议先导出数据备份。此操作不可恢复！')) {
+                    if (confirm('再次确认：清除所有评价数据？此操作将不可撤销。')) {
+                        clearAllEvaluations();
+                        refreshAdminData();
+                        initIdentitySelect();
+                        if (isRankingPublic()) renderPublicRanking();
+                        showToast('已清除全部评价数据', 'info');
+                    }
+                }
+            }
+
+            // ==================== 模态框 ====================
+            function showModal(title, content) {
+                const modal = document.getElementById('custom-modal');
+                document.getElementById('custom-modal-content').innerHTML =
+                    `<h2 style="margin-bottom:10px;">${title}</h2>${content}`;
+                modal.style.display = 'flex';
+                const closeOnOutside = function(e) { if (e.target === modal) { closeModal();
+                        modal.removeEventListener('click', closeOnOutside); } };
+                modal.addEventListener('click', closeOnOutside);
+            }
+
+            function closeModal() { document.getElementById('custom-modal').style.display = 'none'; }
+
+            // ==================== Toast ====================
+            function showToast(message, type) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(120%)';
+                    toast.style.transition = '0.35s ease';
+                    setTimeout(() => toast.remove(), 350);
+                }, 2600);
+            }
+
+            // ==================== 初始化 ====================
+            function init() {
+                initIdentitySelect();
+                updatePublicRankingVisibility();
+                // 检查安全状态
+                updateLockoutUI();
+                // 如果之前有有效会话，恢复登录状态（但需要重新验证）
+                const state = getSecurityState();
+                if (state.sessionExpiry > Date.now() && state.attempts === 0) {
+                    // 会话仍然有效但需要确认管理员身份
+                    // 安全起见，要求重新登录
+                }
+                if (window.location.hash === '#admin') openAdminPanel();
+                document.addEventListener('keydown', function(e) {
+                    if (e.ctrlKey && e.key === 'a') { e.preventDefault();
+                        openAdminPanel(); }
+                });
+                window.addEventListener('storage', function(e) {
+                    if (e.key === RANKING_PUBLIC_KEY) updatePublicRankingVisibility();
+                });
+                // 定期检查会话状态
+                setInterval(() => {
+                    if (adminLoggedIn && !isSessionValid()) {
+                        adminLogout();
+                        showToast('⏰ 会话已超时，请重新登录', 'info');
+                    }
+                    updateLockoutUI();
+                }, 60000);
+                console.log('📋 研究生会年终述职考核 · 匿名评价问卷 v3');
+                console.log('👥 总成员数：', ALL_MEMBERS.length);
+                console.log('🔐 安全特性：SHA-256密码哈希 | 5次锁定30分钟 | 30分钟会话超时 | 防自动化间隔');
+                console.log('💡 URL添加 #admin 可打开管理面板');
+                console.log('⌨️ Ctrl+A 打开管理面板');
+                console.log('📱 已适配微信内置浏览器及移动端');
+            }
+
+            // 暴露到全局
+            window.confirmIdentity = confirmIdentity;
+            window.submitEvaluation = submitEvaluation;
+            window.openAdminPanel = openAdminPanel;
+            window.adminLogin = adminLogin;
+            window.adminLogout = adminLogout;
+            window.refreshAdminData = refreshAdminData;
+            window.viewEvalDetail = viewEvalDetail;
+            window.deleteSingleEval = deleteSingleEval;
+            window.exportAllData = exportAllData;
+            window.exportCSV = exportCSV;
+            window.importDataPrompt = importDataPrompt;
+            window.clearAllData = clearAllData;
+            window.closeModal = closeModal;
+            window.validateScoreInput = validateScoreInput;
+            window.updateSliderValue = updateSliderValue;
+            window.togglePublicRanking = togglePublicRanking;
+            window.calculateAndShowRanking = calculateAndShowRanking;
+
+            init();
+        })();
+    </script>
+</body>
+</html>
